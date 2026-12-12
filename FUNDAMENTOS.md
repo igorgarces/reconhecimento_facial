@@ -38,6 +38,8 @@ A representação vetorial permite operações algébricas sobre imagens de dime
 
 Cada referência corresponde a uma linha da matriz $X$. A consulta é vetorizada separadamente e não participa do ajuste do PCA.
 
+O ajuste exige ao menos duas referências, independentemente de seus rótulos. Com apenas um participante, a comparação determina a referência mais próxima sem distinguir identidades entre participantes.
+
 $$X=\begin{bmatrix}x_1\\x_2\\\vdots\\x_n\end{bmatrix},\quad \mu=\frac{1}{n}\sum_{i=1}^{n}x_i,\quad A=X-\mathbf{1}_n\mu.$$
 
 ```python
@@ -125,16 +127,25 @@ O fator $1/(n-1)$ da covariância cancela no quociente. O valor exibido represen
 
 ## 8. Relação com as demais funções
 
+### Comparação direta de um par
+
+A função `comparar_duas(foto1, foto2)` utiliza dois vetores como linhas de $X$, centraliza a matriz e aplica SVD. A matriz centralizada de duas observações tem posto máximo 1. O código projeta ambas na primeira direção singular e calcula $d=\lVert Z_1-Z_2\rVert_2$. Se os vetores são idênticos, retorna distância zero e nenhum componente. Para dois vetores distintos, a distância no subespaço ajustado ao próprio par equivale, salvo arredondamento numérico, à distância euclidiana original. Este modo caracteriza a similaridade do par; não fornece classificação por identidade nem constitui avaliação de um modelo ajustado em referências independentes.
+
 | Arquivo / função | Responsabilidade |
 |---|---|
 | `reconhecimento.py / abrir_foto` | Lê a fotografia, corrige a orientação EXIF e converte para RGB. |
 | `reconhecimento.py / vetorizar` | Detecta o rosto e produz o vetor normalizado (seção 2). |
 | `reconhecimento.py / comparar` | Constrói a matriz, centraliza, aplica SVD, projeta, calcula distâncias e variância (seções 3–7). |
+| `reconhecimento.py / comparar_duas` | Calcula a distância entre duas fotos em um PCA ajustado ao par. |
 | `main.py / nome_participante` | Solicita e valida o rótulo cadastrado. |
 | `main.py / salvar` | Valida a imagem por meio de `vetorizar` e grava a referência em JPEG. |
+| `main.py / listar_fotos` | Lista os arquivos de referência de um participante por data de modificação. |
+| `main.py / resumo_cadastros` | Calcula a quantidade de referências existentes por participante. |
+| `main.py / mostrar_cadastro` | Exibe as duas referências mais recentes e a quantidade total, sem modificar as imagens anteriores. |
 | `main.py / cadastrar_arquivos` | Seleciona arquivos de referência e chama `salvar`. |
 | `main.py / cadastrar_camera` | Captura uma foto e chama `salvar`. |
 | `main.py / comparar_arquivo` | Seleciona a consulta e chama `mostrar_resultado`. |
+| `main.py / comparar_duas_fotos` | Seleciona duas imagens em sequência, calcula a distância e exibe as fotos lado a lado. |
 | `main.py / comparar_camera` | Captura a consulta e chama `mostrar_resultado`. |
 | `main.py / mostrar_resultado` | Chama `comparar` e apresenta referência, distância, componentes e variância. |
 | `main.py / exibir` | Redimensiona uma cópia para visualização, sem alterar os cálculos. |

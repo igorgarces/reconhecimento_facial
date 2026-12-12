@@ -7,7 +7,7 @@ Experimento didático de Álgebra Linear que representa fotografias faciais como
 - Windows, Python 3.14 (versão utilizada na validação: 3.14.6) e Git. Instalação: [Python](https://www.python.org/downloads/) e [Git](https://git-scm.com/).
 - Internet para instalar as dependências na primeira execução.
 - Webcam para o segundo cenário.
-- Fotografias autorizadas de pelo menos dois participantes: preferencialmente duas ou três referências de cada um e uma foto distinta para teste.
+- Fotografias autorizadas. Para comparar diretamente, bastam duas imagens. Para comparar com o cadastro, são necessárias pelo menos duas referências, que podem pertencer à mesma pessoa, e uma imagem distinta para teste. Para distinguir participantes, recomenda-se cadastrar duas ou três referências de cada pessoa.
 
 ## 2. Instalação após clonar o GitHub
 
@@ -49,11 +49,19 @@ Experimento didático de Álgebra Linear que representa fotografias faciais como
 
 ## 3. Cenário 1: fotos salvas
 
+### Comparação direta entre duas fotos
+
+Clique em **Comparar duas fotos**. Selecione a primeira foto e, no seletor seguinte, a segunda. A interface apresenta as duas imagens e a distância calculada em um PCA ajustado especificamente ao par. Essa modalidade independe do cadastro e mede semelhança entre representações, sem identificar a pessoa.
+
+### Comparação com referências cadastradas
+
 1. Na seção **Fotos do computador**, clique em **Cadastrar foto**.
 2. Informe o nome ou apelido do participante e selecione duas ou três fotos frontais. Utilize Ctrl para selecionar vários arquivos.
-3. Repita o cadastro para pelo menos mais um participante. As referências são armazenadas localmente em `fotos/<apelido>/`.
-4. Clique em **Comparar foto** e selecione uma imagem diferente das referências.
+3. Cadastre pelo menos duas referências, inclusive da mesma pessoa. As referências são armazenadas localmente em `fotos/<apelido>/`. Para distinguir entre participantes, cadastre mais de uma pessoa.
+4. Clique em **Comparar com cadastro** e selecione uma imagem diferente das referências.
 5. Observe a consulta, a referência mais próxima, a distância, o número de componentes e a variância representada.
+
+Para adicionar novas referências à mesma pessoa, repita o cadastro com o mesmo apelido. Cada arquivo recebe um nome exclusivo; a interface apresenta as duas referências mais recentes, o total acumulado e a quantidade de fotos recusadas. O resumo de cadastro permanece visível durante a comparação.
 
 Os arquivos pessoais não são fornecidos pelo repositório. Para reproduzir o ensaio documentado, consulte a base [CMU Face Images](https://archive.ics.uci.edu/dataset/124/cmu+face+images), sob licença CC BY 4.0. Utilize as versões integrais de 128 × 120 pixels, poses frontais e olhos abertos. Para cada participante, reserve a expressão triste para consulta e utilize as expressões neutra e feliz como referências.
 
@@ -61,8 +69,8 @@ Os arquivos pessoais não são fornecidos pelo repositório. Para reproduzir o e
 
 1. Na seção **Câmera ao vivo**, clique em **Cadastrar foto** e informe o apelido do participante.
 2. Posicione um único rosto de frente, com iluminação adequada. Na prévia, pressione Espaço para capturar ou Esc para cancelar.
-3. Repita o processo para obter mais referências e cadastrar ao menos dois participantes.
-4. Clique em **Comparar foto** e capture outra imagem com Espaço.
+3. Repita o processo até obter ao menos duas referências. Para distinguir participantes, cadastre mais de uma pessoa.
+4. Clique em **Comparar com cadastro** e capture outra imagem com Espaço.
 5. Analise o resultado na janela principal.
 
 As duas modalidades compartilham a pasta de referências. O PCA é recalculado a cada comparação, a partir das fotografias cadastradas. Para um experimento independente, mova as referências antigas para outra pasta local antes de iniciar o novo cadastro.
@@ -99,6 +107,8 @@ O método retorna a referência mais próxima sempre que a comparação é váli
 ## 7. Fundamentação e resultados
 
 O [documento científico](FUNDAMENTOS.md) apresenta as equações, as dimensões das matrizes e os trechos de código correspondentes. O [relatório de progresso](relatorio_progresso.pdf) reúne os experimentos de iluminação, escala e orientação (21 consultas) e a explicação matemática. As consultas originais produzem três acertos; considerando todas as condições, obtêm-se 13 acertos, três erros e cinco recusas. A webcam fornece quadros de 640 × 480 pixels na validação de hardware; a comparação ao vivo depende de novas capturas.
+
+Na validação do cadastro local, são realizadas quatro comparações por exclusão individual, com três referências e uma consulta por rodada. Todas são concluídas sem erros de execução. Como o conjunto pertence a um único participante, o ensaio confirma o funcionamento da comparação, sem avaliar a distinção de identidades.
 
 ## 8. Publicação no GitHub
 

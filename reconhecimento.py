@@ -26,11 +26,24 @@ def vetorizar(foto):
     return pequena.flatten().astype(np.float32) / 255
 
 
+def comparar_duas(foto1, foto2):
+    """Compara dois vetores em um PCA ajustado somente ao par de imagens."""
+    X = np.array([vetorizar(foto1), vetorizar(foto2)])
+    if np.array_equal(X[0], X[1]):
+        return 0.0, 0
+
+    A = X - X.mean(axis=0)
+    _, _, Vt = np.linalg.svd(A, full_matrices=False)
+    Z = A @ Vt[:1].T  # Duas imagens centralizadas têm posto máximo igual a 1.
+    distancia = float(np.linalg.norm(Z[0] - Z[1]))
+    return distancia, 1
+
+
 def comparar(foto, pasta):
     """Ajusta PCA nas referências e procura a menor distância euclidiana."""
     caminhos = sorted(p for p in Path(pasta).glob("*/*") if p.suffix.lower() in EXTENSOES)
-    if len({p.parent.name for p in caminhos}) < 2:
-        raise ValueError("Cadastre fotos de pelo menos dois participantes antes de comparar.")
+    if len(caminhos) < 2:
+        raise ValueError("Cadastre pelo menos duas fotos de referência. Elas podem ser da mesma pessoa.")
 
     X = np.array([vetorizar(abrir_foto(p)) for p in caminhos])
     consulta = vetorizar(foto)
