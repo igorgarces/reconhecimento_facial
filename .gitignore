@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.vscode/
+.idea/
+/fotos/**
+!/fotos/.gitkeep
+*.pem
+*.key
+Thumbs.db
+Desktop.ini
